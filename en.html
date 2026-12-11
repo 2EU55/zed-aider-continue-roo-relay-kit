@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/eea-eu.html">
 <meta property="og:image" content="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/discover-1200x630.svg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"2026-12-11 LLM Relay Survival & Agent Prompt Cache Snowball Benchmark","description":"775 LLM API relays monitored daily by jvlangai.com: 360 online (46.5%), 413 offline >=3 days (53.3%). Missing cache_control inflates 50-turn Agent bills 15x ($1.24 to $18.62).","url":"https://jvlangai.com/alive","license":"https://opensource.org/licenses/MIT"}
+{"@context":"https://schema.org","@type":"Dataset","name":"2026-12-11 LLM Relay Survival & Agent Prompt Cache Snowball Benchmark","description":"775 LLM API relays monitored daily by jvlangai.com: 360 online (46.5%), 413 offline >=3 days (53.3%). Missing cache_control inflates 50-turn Agent bills 7.5x ($2.25 to $16.95).","url":"https://jvlangai.com/alive","license":"https://opensource.org/licenses/MIT"}
 </script>
 <style>
 :root{--bg:#0b1220;--card:#111b2e;--border:#1e3a5f;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--red:#f87171;--amber:#fbbf24}
@@ -64,19 +64,19 @@ footer a{color:#7dd3fc}
     </div>
     <h1>Zed / Aider / Continue.dev / Roo Code Custom Relay Kit & 50-Turn Prompt Cache Snowball Audit</h1>
     <div class="answer-first">
-      <strong>2026-12-11 Verified Finding:</strong> Across <strong>775 monitored LLM API relays</strong>, only <strong>360 are online (46.5%)</strong> while <strong>413 have been offline ≥3 days (53.3%)</strong>. When a relay strips <code>cache_control</code> or breaks 5-minute TTL prefix matching, a 50-turn coding agent session snowballs from <strong>$1.24 to $18.62 (15.0×)</strong>. Always verify live green status at <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_en&utm_medium=top" style="color:#38bdf8;font-weight:700">jvlangai.com/alive</a> before topping up.
+      <strong>2026-12-11 Verified Finding:</strong> Across <strong>775 monitored LLM API relays</strong>, only <strong>360 are online (46.5%)</strong> while <strong>413 have been offline ≥3 days (53.3%)</strong>. When a relay strips <code>cache_control</code> or breaks 5-minute TTL prefix matching, a 50-turn coding agent session snowballs from <strong>$2.25 to $16.95 (7.5×)</strong>. Always verify live green status at <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_en&utm_medium=top" style="color:#38bdf8;font-weight:700">jvlangai.com/alive</a> before topping up.
     </div>
   </header>
 
   <section class="card">
-    <h2>1. 10–100 Turn Agent Prompt Cache Snowball Benchmark (24K Initial Context, $3/1M Input)</h2>
+    <h2>1. 10–100 Turn Agent Prompt Cache Snowball Benchmark (64K Initial Context, $3/1M Input)</h2>
     <table>
       <thead><tr><th>Agent Turns</th><th>True Cache Pass-Through (10% Read)</th><th>Fake Cache / 5m TTL Miss (100%)</th><th>Hidden Cost Multiplier</th></tr></thead>
       <tbody>
-        <tr><td>10 turns</td><td class="badge-green">$0.14</td><td class="badge-red">$0.92</td><td><strong>6.6×</strong></td></tr>
-        <tr><td>30 turns</td><td class="badge-green">$0.58</td><td class="badge-red">$6.18</td><td><strong>10.7×</strong></td></tr>
-        <tr><td>50 turns</td><td class="badge-green">$1.24</td><td class="badge-red">$18.62</td><td><strong>15.0×</strong></td></tr>
-        <tr><td>100 turns</td><td class="badge-green">$3.92</td><td class="badge-red">$78.45</td><td><strong>20.0×</strong></td></tr>
+        <tr><td>10 turns</td><td class="badge-green">$0.50</td><td class="badge-red">$2.19</td><td><strong>4.4×</strong></td></tr>
+        <tr><td>30 turns</td><td class="badge-green">$1.26</td><td class="badge-red">$8.37</td><td><strong>6.6×</strong></td></tr>
+        <tr><td>50 turns</td><td class="badge-green">$2.25</td><td class="badge-red">$16.95</td><td><strong>7.5×</strong></td></tr>
+        <tr><td>100 turns</td><td class="badge-green">$5.79</td><td class="badge-red">$48.90</td><td><strong>8.4×</strong></td></tr>
       </tbody>
     </table>
     <div class="btn-row">

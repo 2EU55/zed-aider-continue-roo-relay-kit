@@ -1,6 +1,6 @@
 # Zed / Aider / Continue.dev / Roo Code LLM Relay Kit & 50-Turn Prompt Cache Snowball Audit
 
-> **2026-12-11 Live Benchmark ([jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_zed_kit)):** Out of **775 monitored LLM API relays**, only **360 are online (46.5%)** and **413 have been offline ≥3 days (53.3%)**. If a relay strips `cache_control` or breaks 5-minute TTL prefix matching, a 50-turn coding agent session snowballs from **$1.24 to $18.62 (15.0×)**. Always verify today's live green status at [https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_zed_kit) before topping up.
+> **2026-12-11 Live Benchmark ([jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_zed_kit)):** Out of **775 monitored LLM API relays**, only **360 are online (46.5%)** and **413 have been offline ≥3 days (53.3%)**. If a relay strips `cache_control` or breaks 5-minute TTL prefix matching, a 50-turn coding agent session snowballs from **$2.25 to $16.95 (7.5×)**. Always verify today's live green status at [https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_zed_kit) before topping up.
 
 ## Live Zero-Upload Interactive Tools (GitHub Pages)
 - 🇨🇳 **中文互动站（四合一配置器 + 50 轮滚雪球账单模拟器 + PNG 导出）**: https://2eu55.github.io/zed-aider-continue-roo-relay-kit/

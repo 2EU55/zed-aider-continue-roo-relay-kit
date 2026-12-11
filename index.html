@@ -42,7 +42,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type":"Question","name":"为什么 50 轮 Agent 编程对话在黑心中转站账单会暴涨 10~20 倍？","acceptedAnswer":{"@type":"Answer","text":"Claude Code、Cline、Roo Code 每轮都会携带完整历史上下文。如果中转站过滤 cache_control 字段、破坏字节级前缀或命中 5 分钟 TTL 过期，原本 10% 费率的缓存读取会退化为 100% 全价重算，50 轮实付从 $1.24 暴涨至 $18.62（15 倍）。"}},
+        {"@type":"Question","name":"为什么 50 轮 Agent 编程对话在黑心中转站账单会暴涨 10~20 倍？","acceptedAnswer":{"@type":"Answer","text":"Claude Code、Cline、Roo Code 每轮都会携带完整历史上下文。如果中转站过滤 cache_control 字段、破坏字节级前缀或命中 5 分钟 TTL 过期，原本 10% 费率的缓存读取会退化为 100% 全价重算，50 轮实付从 $2.25 暴涨至 $16.95（15 倍）。"}},
         {"@type":"Question","name":"Zed、Continue.dev、Roo Code 和 Aider 的 Base URL 要不要加 /v1？","acceptedAnswer":{"@type":"Answer","text":"OpenAI Compatible 模式（Zed openai_compatible、Continue.dev config.yaml、Roo Code、Aider OPENAI_API_BASE）必须带 /v1；Aider 使用 ANTHROPIC_BASE_URL 时则不带 /v1。"}},
         {"@type":"Question","name":"Continue.dev 新版为什么改了 config.json 不生效？","acceptedAnswer":{"@type":"Answer","text":"Continue.dev 新版已弃用旧版 config.json，改用 config.yaml（schema: v1）声明 apiBase 与 capabilities: [tool_use]。"}},
         {"@type":"Question","name":"如何 10 秒验证中转站是否真透传 Prompt Cache 且不偷换模型？","acceptedAnswer":{"@type":"Answer","text":"使用本页生成的本地脱敏 curl 命令请求 /v1/messages，检查返回 JSON 中 usage.cache_read_input_tokens 是否大于 0；充值前务必先在 jvlangai.com/alive 核验今日在线绿灯。"}},
@@ -102,7 +102,7 @@ footer a{color:#7dd3fc}
     </div>
     <h1>Zed / Aider / Continue.dev / Roo Code 中转配置器 & 50 轮 Agent 假缓存滚雪球账单诊断</h1>
     <div class="answer-first">
-      <strong>2026-12-11 实时结论：</strong>巨浪 AI 监测全网 <strong>775 家</strong> AI API 中转站，今日仅 <strong>360 家在线（46.5%）</strong>、<strong>413 家连续 ≥3 天失联预警（53.3%）</strong>；若中转站过滤 <code>cache_control</code>，50 轮 Agent 对话账单将从 <strong>$1.24 暴涨至 $18.62（15.0 倍）</strong>。因每日均有站点失联或改倍率，充值前务必在 <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=top" style="color:#38bdf8;font-weight:700">jvlangai.com/alive</a> 核验今日在线绿灯。
+      <strong>2026-12-11 实时结论：</strong>巨浪 AI 监测全网 <strong>775 家</strong> AI API 中转站，今日仅 <strong>360 家在线（46.5%）</strong>、<strong>413 家连续 ≥3 天失联预警（53.3%）</strong>；若中转站过滤 <code>cache_control</code>，50 轮 Agent 对话账单将从 <strong>$2.25 暴涨至 $16.95（7.5 倍）</strong>。因每日均有站点失联或改倍率，充值前务必在 <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=top" style="color:#38bdf8;font-weight:700">jvlangai.com/alive</a> 核验今日在线绿灯。
     </div>
   </header>
 
@@ -110,7 +110,7 @@ footer a{color:#7dd3fc}
     <div class="kpi"><div class="label">全网每日监测中转站</div><div class="val">775 家</div></div>
     <div class="kpi"><div class="label">2026-12-11 实测在线</div><div class="val" style="color:var(--green)">360 家 (46.5%)</div></div>
     <div class="kpi"><div class="label">连续 ≥3 天失联预警</div><div class="val" style="color:var(--red)">413 家 (53.3%)</div></div>
-    <div class="kpi"><div class="label">50 轮假缓存账单倍数</div><div class="val" style="color:var(--amber)">15.0x ($18.62)</div></div>
+    <div class="kpi"><div class="label">50 轮假缓存账单倍数</div><div class="val" style="color:var(--amber)">7.5x ($16.95)</div></div>
   </section>
 
   <section class="card" id="snowball-calc">
@@ -118,12 +118,12 @@ footer a{color:#7dd3fc}
     <p style="color:var(--muted);margin-top:0">纯浏览器离线计算，绝不收集或上传任何 API Key。拖动滑块即可看清「真 10% 缓存透传」与「黑心站过滤 cache_control / 5 分钟 TTL 断档」的真实账单差。</p>
     <div class="grid2">
       <div>
-        <label>初始代码库上下文（K tokens）：<strong id="vCtx">24</strong>K</label>
-        <input type="range" id="inCtx" min="8" max="120" value="24" step="2">
+        <label>初始代码库上下文（K tokens）：<strong id="vCtx">64</strong>K</label>
+        <input type="range" id="inCtx" min="8" max="120" value="64" step="2">
         <label>Agent 连续对话轮数：<strong id="vTurns">50</strong> 轮</label>
         <input type="range" id="inTurns" min="10" max="100" value="50" step="5">
-        <label>每轮新增上下文（K tokens）：<strong id="vStep">1.5</strong>K</label>
-        <input type="range" id="inStep" min="0.5" max="6" value="1.5" step="0.5">
+        <label>每轮新增上下文（K tokens）：<strong id="vStep">2</strong>K</label>
+        <input type="range" id="inStep" min="0.5" max="6" value="2" step="0.5">
         <label>模型输入单价（USD / 1M tokens）：</label>
         <select id="inPrice">
           <option value="3.0" selected>Claude Sonnet 4.6 / 5 ($3.0 / 1M)</option>
@@ -134,9 +134,9 @@ footer a{color:#7dd3fc}
       </div>
       <div style="background:#082f49;border:1px solid #0284c7;border-radius:12px;padding:16px">
         <div style="font-size:13px;color:#bae6fd">实时诊断结果（按汇率 7.25 折算人民币）</div>
-        <div style="margin-top:10px;font-size:15px">✅ 真缓存透传实付：<strong id="outTrue" style="color:var(--green);font-size:22px">$1.24 (¥8.99)</strong></div>
-        <div style="margin-top:8px;font-size:15px">🚨 假缓存 / 5m 断档滚雪球：<strong id="outFake" style="color:var(--red);font-size:22px">$18.62 (¥135.00)</strong></div>
-        <div style="margin-top:8px;font-size:15px">💥 多烧隐形冤枉钱：<strong id="outDiff" style="color:var(--amber);font-size:20px">15.0x · 多亏 ¥126.01</strong></div>
+        <div style="margin-top:10px;font-size:15px">✅ 真缓存透传实付：<strong id="outTrue" style="color:var(--green);font-size:22px">$2.25 (¥16.31)</strong></div>
+        <div style="margin-top:8px;font-size:15px">🚨 假缓存 / 5m 断档滚雪球：<strong id="outFake" style="color:var(--red);font-size:22px">$16.95 (¥122.89)</strong></div>
+        <div style="margin-top:8px;font-size:15px">💥 多烧隐形冤枉钱：<strong id="outDiff" style="color:var(--amber);font-size:20px">7.5x · 多亏 ¥106.58</strong></div>
         <div class="btn-row">
           <button class="btn btn-primary" onclick="exportCard()">📸 一键导出 1200×630 账单诊断图 (PNG)</button>
           <a class="btn btn-green" href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=snowball_cta" target="_blank" rel="noopener">查今日 360 家真缓存稳定站 ↗</a>
