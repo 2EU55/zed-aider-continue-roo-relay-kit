@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>JvlangAI.RelayAliveClient</PackageId>
+    <Version>2026.12.11</Version>
+    <Authors>jvlangai.com</Authors>
+    <Description>Zero-dependency read-only .NET client for jvlangai.com LLM API relay uptime summaries and Agent prompt cache snowball estimation.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://jvlangai.com/alive</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/2EU55/zed-aider-continue-roo-relay-kit</RepositoryUrl>
+    <PackageTags>llm;ai;claude;openai;relay;uptime;prompt-cache</PackageTags>
+  </PropertyGroup>
+</Project>

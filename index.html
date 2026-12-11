@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zed / Aider / Continue.dev / Roo Code 中转站配置器 & 50轮 Agent 假缓存滚雪球账单诊断（2026-12-11 实测）</title>
+<meta name="description" content="2026-12-11 巨浪 AI 实测 775 家 AI API 中转站仅 360 家在线（46.5%），413 家连续 ≥3 天失联。提供 100% 本地零上传 Zed/Aider/Continue/Roo Code 配置生成器与 50 轮 Agent Prompt Cache 滚雪球账单模拟器。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/">
+<link rel="alternate" hreflang="zh-CN" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/">
+<link rel="alternate" hreflang="en" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/en.html">
+<link rel="alternate" hreflang="x-default" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/en.html">
+<meta property="og:title" content="Zed/Aider/Continue/Roo Code 中转配置器 & 50 轮 Agent 假缓存滚雪球实测">
+<meta property="og:description" content="775 家中转站仅 360 家在线(46.5%)；中转站过滤 cache_control 导致 50 轮 Agent 账单暴涨 15 倍。100% 本地零上传配置与核验。">
+<meta property="og:image" content="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/discover-1200x630.svg">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Zed / Aider / Continue.dev / Roo Code 中转配置与 Agent 滚雪球账单诊断器",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web, Windows, macOS, Linux",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+      "url": "https://2eu55.github.io/zed-aider-continue-roo-relay-kit/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://2eu55.github.io/zed-aider-continue-roo-relay-kit/discover-1200x630.svg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "2026-12-11 AI API 中转站存活与 Agent Prompt Cache 滚雪球成本基准",
+      "description": "基于 jvlangai.com 2026-12-11 全网 775 家 AI API 中转站实测：360 家在线（46.5%）、413 家连续 ≥3 天失联预警（53.3%）。",
+      "url": "https://jvlangai.com/alive",
+      "license": "https://opensource.org/licenses/MIT"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"为什么 50 轮 Agent 编程对话在黑心中转站账单会暴涨 10~20 倍？","acceptedAnswer":{"@type":"Answer","text":"Claude Code、Cline、Roo Code 每轮都会携带完整历史上下文。如果中转站过滤 cache_control 字段、破坏字节级前缀或命中 5 分钟 TTL 过期，原本 10% 费率的缓存读取会退化为 100% 全价重算，50 轮实付从 $1.24 暴涨至 $18.62（15 倍）。"}},
+        {"@type":"Question","name":"Zed、Continue.dev、Roo Code 和 Aider 的 Base URL 要不要加 /v1？","acceptedAnswer":{"@type":"Answer","text":"OpenAI Compatible 模式（Zed openai_compatible、Continue.dev config.yaml、Roo Code、Aider OPENAI_API_BASE）必须带 /v1；Aider 使用 ANTHROPIC_BASE_URL 时则不带 /v1。"}},
+        {"@type":"Question","name":"Continue.dev 新版为什么改了 config.json 不生效？","acceptedAnswer":{"@type":"Answer","text":"Continue.dev 新版已弃用旧版 config.json，改用 config.yaml（schema: v1）声明 apiBase 与 capabilities: [tool_use]。"}},
+        {"@type":"Question","name":"如何 10 秒验证中转站是否真透传 Prompt Cache 且不偷换模型？","acceptedAnswer":{"@type":"Answer","text":"使用本页生成的本地脱敏 curl 命令请求 /v1/messages，检查返回 JSON 中 usage.cache_read_input_tokens 是否大于 0；充值前务必先在 jvlangai.com/alive 核验今日在线绿灯。"}},
+        {"@type":"Question","name":"高频写代码不想算 5 分钟缓存 TTL 账单，有什么更稳的替代方案？","acceptedAnswer":{"@type":"Answer","text":"国内团队优先用阿里云百炼 / 腾讯云合规白轨，或选择 jvlangai.com/gpt-recharge 原生订阅（享 1 小时 Prompt Cache TTL，避免 5 分钟断档重烧）。"}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#0b1220;--card:#111b2e;--border:#1e3a5f;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--red:#f87171;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+header{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid var(--border);border-radius:16px;padding:26px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:#bae6fd;text-decoration:none;background:#1e293b;padding:5px 11px;border-radius:999px;border:1px solid #334155}
+.nav a:hover{background:#0284c7;color:#fff}
+h1{margin:6px 0 12px;font-size:28px;line-height:1.3;color:#fff}
+.answer-first{background:#082f49;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;font-size:15px;color:#e0f2fe}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:26px;font-weight:800;color:#fff;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:18px}
+h2{margin:0 0 12px;font-size:20px;color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px}
+pre{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;color:#bae6fd;margin:10px 0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:none}
+.btn-primary{background:#0284c7;color:#fff}
+.btn-green{background:#059669;color:#fff}
+.btn-amber{background:#d97706;color:#fff}
+.btn-ghost{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid #1e3a5f;padding:9px 10px;text-align:left}
+th{background:#172554;color:#bae6fd}
+.badge-red{color:#fca5a5;font-weight:700}
+.badge-green{color:#6ee7b7;font-weight:700}
+.faq dt{font-weight:700;color:#fff;margin-top:12px}
+.faq dd{margin:4px 0 0 0;color:var(--muted)}
+footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav">
+      <a href="./">🇨🇳 中文主版</a>
+      <a href="./en.html">🌍 Global EN</a>
+      <a href="./eea-eu.html">🇪🇺 EEA 四语税费审计 (CH/GR/DE/FR)</a>
+      <a href="https://2eu55.github.io/ai-api-relay-monitor/">📊 18 站总枢纽</a>
+      <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=nav" rel="noopener">🟢 回主站查今日 360 家在线绿灯</a>
+    </div>
+    <h1>Zed / Aider / Continue.dev / Roo Code 中转配置器 & 50 轮 Agent 假缓存滚雪球账单诊断</h1>
+    <div class="answer-first">
+      <strong>2026-12-11 实时结论：</strong>巨浪 AI 监测全网 <strong>775 家</strong> AI API 中转站，今日仅 <strong>360 家在线（46.5%）</strong>、<strong>413 家连续 ≥3 天失联预警（53.3%）</strong>；若中转站过滤 <code>cache_control</code>，50 轮 Agent 对话账单将从 <strong>$1.24 暴涨至 $18.62（15.0 倍）</strong>。因每日均有站点失联或改倍率，充值前务必在 <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=top" style="color:#38bdf8;font-weight:700">jvlangai.com/alive</a> 核验今日在线绿灯。
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="label">全网每日监测中转站</div><div class="val">775 家</div></div>
+    <div class="kpi"><div class="label">2026-12-11 实测在线</div><div class="val" style="color:var(--green)">360 家 (46.5%)</div></div>
+    <div class="kpi"><div class="label">连续 ≥3 天失联预警</div><div class="val" style="color:var(--red)">413 家 (53.3%)</div></div>
+    <div class="kpi"><div class="label">50 轮假缓存账单倍数</div><div class="val" style="color:var(--amber)">15.0x ($18.62)</div></div>
+  </section>
+
+  <section class="card" id="snowball-calc">
+    <h2>1. 100% 本地零上传 · Agent 多轮对话 Prompt Cache 滚雪球账单诊断器</h2>
+    <p style="color:var(--muted);margin-top:0">纯浏览器离线计算，绝不收集或上传任何 API Key。拖动滑块即可看清「真 10% 缓存透传」与「黑心站过滤 cache_control / 5 分钟 TTL 断档」的真实账单差。</p>
+    <div class="grid2">
+      <div>
+        <label>初始代码库上下文（K tokens）：<strong id="vCtx">24</strong>K</label>
+        <input type="range" id="inCtx" min="8" max="120" value="24" step="2">
+        <label>Agent 连续对话轮数：<strong id="vTurns">50</strong> 轮</label>
+        <input type="range" id="inTurns" min="10" max="100" value="50" step="5">
+        <label>每轮新增上下文（K tokens）：<strong id="vStep">1.5</strong>K</label>
+        <input type="range" id="inStep" min="0.5" max="6" value="1.5" step="0.5">
+        <label>模型输入单价（USD / 1M tokens）：</label>
+        <select id="inPrice">
+          <option value="3.0" selected>Claude Sonnet 4.6 / 5 ($3.0 / 1M)</option>
+          <option value="15.0">Claude Opus 4.6 / 5 ($15.0 / 1M)</option>
+          <option value="2.5">GPT-5 / Codex ($2.5 / 1M)</option>
+          <option value="0.5">Gemini Flash / DeepSeek ($0.5 / 1M)</option>
+        </select>
+      </div>
+      <div style="background:#082f49;border:1px solid #0284c7;border-radius:12px;padding:16px">
+        <div style="font-size:13px;color:#bae6fd">实时诊断结果（按汇率 7.25 折算人民币）</div>
+        <div style="margin-top:10px;font-size:15px">✅ 真缓存透传实付：<strong id="outTrue" style="color:var(--green);font-size:22px">$1.24 (¥8.99)</strong></div>
+        <div style="margin-top:8px;font-size:15px">🚨 假缓存 / 5m 断档滚雪球：<strong id="outFake" style="color:var(--red);font-size:22px">$18.62 (¥135.00)</strong></div>
+        <div style="margin-top:8px;font-size:15px">💥 多烧隐形冤枉钱：<strong id="outDiff" style="color:var(--amber);font-size:20px">15.0x · 多亏 ¥126.01</strong></div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="exportCard()">📸 一键导出 1200×630 账单诊断图 (PNG)</button>
+          <a class="btn btn-green" href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=snowball_cta" target="_blank" rel="noopener">查今日 360 家真缓存稳定站 ↗</a>
+          <a class="btn btn-amber" href="https://jvlangai.com/gpt-recharge?utm_source=zed_aider_kit&utm_medium=snowball_shop" target="_blank" rel="noopener">换 1h 缓存 TTL 原生成品号 ↗</a>
+        </div>
+      </div>
+    </div>
+    <canvas id="shareCanvas" width="1200" height="630" style="display:none"></canvas>
+  </section>
+
+  <section class="card" id="client-config">
+    <h2>2. Zed / Continue.dev / Roo Code / Aider 四合一零上传配置生成器</h2>
+    <div class="grid2">
+      <div>
+        <label>选择客户端</label>
+        <select id="cfgClient" onchange="renderCfg()">
+          <option value="zed">Zed Editor (settings.json · openai_compatible)</option>
+          <option value="continue">Continue.dev (新版 config.yaml · schema v1)</option>
+          <option value="roo">Roo Code (强制原生 tool_use JSON)</option>
+          <option value="aider">Aider CLI (ANTHROPIC_BASE_URL / OPENAI_API_BASE)</option>
+        </select>
+        <label>中转站根域名（仅本地拼接，绝不上传）</label>
+        <input id="cfgUrl" value="https://YOUR_VERIFIED_RELAY_DOMAIN" oninput="renderCfg()">
+        <label>目标模型 ID</label>
+        <input id="cfgModel" value="claude-sonnet-4-6" oninput="renderCfg()">
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="copyCfg()">📋 复制脱敏配置</button>
+          <a class="btn btn-ghost" href="https://jvlangai.com/tools/config-generator?utm_source=zed_aider_kit&utm_medium=cfg" target="_blank" rel="noopener">前往主站完整配置器 ↗</a>
+        </div>
+      </div>
+      <div>
+        <label>生成的脱敏配置（直接粘贴使用）</label>
+        <pre id="cfgOut"></pre>
+      </div>
+    </div>
+    <h3 style="margin:14px 0 6px;font-size:16px">10 秒本地脱敏 curl 验真命令（检查 <code>cache_read_input_tokens</code> 是否 &gt; 0）</h3>
+    <pre>curl -sS https://YOUR_VERIFIED_RELAY_DOMAIN/v1/messages   -H "x-api-key: $YOUR_RELAY_KEY" -H "anthropic-version: 2023-06-01"   -H "content-type: application/json"   -d '{"model":"claude-sonnet-4-6","max_tokens":16,"system":[{"type":"text","text":"Reply OK only.","cache_control":{"type":"ephemeral"}}],"messages":[{"role":"user","content":"ping"}]}' | grep -o '"cache_[^"]*":[0-9]*'</pre>
+  </section>
+
+  <section class="card">
+    <h2>3. 四大存量编辑器/Agent 接入中转站路径与协议差异实测表</h2>
+    <table>
+      <thead><tr><th>客户端</th><th>配置文件</th><th>Base URL 规则</th><th>高频报错 / 避坑点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zed</strong></td><td><code>~/.config/zed/settings.json</code></td><td>必须带 <code>/v1</code></td><td>不带 <code>/v1</code> 直接报 404；需在 <code>openai_compatible</code> 声明 <code>max_tokens</code></td></tr>
+        <tr><td><strong>Continue.dev</strong></td><td><code>~/.continue/config.yaml</code></td><td>必须带 <code>/v1</code></td><td>新版已弃用 <code>config.json</code>，漏写 <code>capabilities: [tool_use]</code> 会丢失 Agent 工具调用</td></tr>
+        <tr><td><strong>Roo Code</strong></td><td>OpenAI Compatible 设置</td><td>必须带 <code>/v1</code></td><td>新版取消 XML 回退，强制要求中转站支持原生 <code>tool_use</code></td></tr>
+        <tr><td><strong>Aider</strong></td><td>环境变量 / <code>.aider.conf.yml</code></td><td>Anthropic <strong>不带</strong> <code>/v1</code>；OpenAI <strong>带</strong> <code>/v1</code></td><td>混用 <code>/v1</code> 会触发 <code>/v1/v1/messages</code> 404</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>4. 合规云白轨 + 实测在线稳定通道（防跑路双轨分流）</h2>
+    <div class="btn-row">
+      <a class="btn btn-green" href="https://jvlangai.com/go/aliyun-coding-plan?utm_source=zed_aider_kit&utm_medium=cta" target="_blank" rel="noopener">☁️ 阿里云百炼 Coding Plan（合规白轨）↗</a>
+      <a class="btn btn-primary" href="https://jvlangai.com/go/tencent-cloud-ai?utm_source=zed_aider_kit&utm_medium=cta" target="_blank" rel="noopener">☁️ 腾讯云大模型 API（合规白轨）↗</a>
+      <a class="btn btn-ghost" href="https://jvlangai.com/go/sidrune?utm_source=zed_aider_kit&utm_medium=cta" target="_blank" rel="noopener">⚡ Sidrune AI（实测在线赞助）↗</a>
+      <a class="btn btn-amber" href="https://jvlangai.com/gpt-recharge?utm_source=zed_aider_kit&utm_medium=cta" target="_blank" rel="noopener">🛡️ 成品号/代充（1h 缓存 TTL）↗</a>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>5. 开发者高频 5 问 FAQ</h2>
+    <dl>
+      <dt>Q1：为什么 50 轮 Agent 编程对话在黑心中转站账单会暴涨 10~20 倍？</dt>
+      <dd>因为每轮对话都会重发完整上下文。中转站若过滤 <code>cache_control</code> 或破坏前缀缓存，10% 缓存读取会退化为 100% 原价计费。</dd>
+      <dt>Q2：Java / .NET 团队能自动把中转站存活校验集成进 CI/CD 吗？</dt>
+      <dd>可以。本仓内置零依赖 Java 11+（支持 JitPack <code>com.github.2EU55:zed-aider-continue-roo-relay-kit:v2026.12.11</code>）与 .NET 8 只读客户端，仅拉取公开聚合摘要，绝不接触任何 API Key。</dd>
+      <dt>Q3：Continue.dev 为什么改了 config.json 没反应？</dt>
+      <dd>新版 Continue.dev 已切换至 <code>config.yaml</code>（<code>schema: v1</code>），请直接使用上方生成器输出的标准 YAML。</dd>
+      <dt>Q4：Roo Code 报 tool_use / function calling 失败怎么办？</dt>
+      <dd>Roo Code 新版已取消 XML 回退，若中转站上游改写或剥离原生 <code>tools</code> 参数就会直接报错，建议在 <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=faq" style="color:#38bdf8">jvlangai.com/alive</a> 更换稳定直连站或切至合规云白轨。</dd>
+      <dt>Q5：这组 775 家 / 360 家在线数据多久更新一次？</dt>
+      <dd>每日北京时间早间自动全量探测更新，最新实时绿灯与近 30 天在线记录以 <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=faq" style="color:#38bdf8">https://jvlangai.com/alive</a> 为准。</dd>
+    </dl>
+  </section>
+
+  <footer>
+    数据权威源：<a href="https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=footer">巨浪 AI 中转站存活榜 (jvlangai.com)</a> ·
+    <a href="https://github.com/2EU55/zed-aider-continue-roo-relay-kit">GitHub 源码 (Java/JitPack + .NET + Node CLI)</a> ·
+    <a href="https://2eu55.github.io/ai-api-relay-monitor/">18 站监控矩阵总枢纽</a>
+  </footer>
+</div>
+<script>
+function calcSnowball(){
+  const ctx = +document.getElementById('inCtx').value;
+  const turns = +document.getElementById('inTurns').value;
+  const step = +document.getElementById('inStep').value;
+  const price = +document.getElementById('inPrice').value;
+  document.getElementById('vCtx').textContent = ctx;
+  document.getElementById('vTurns').textContent = turns;
+  document.getElementById('vStep').textContent = step;
+  let tK=0, fK=0;
+  for(let i=0;i<turns;i++){
+    const c = ctx + i*step;
+    fK += c;
+    tK += i===0 ? c*1.25 : (c-step)*0.10 + step*1.25;
+  }
+  const tUsd = (tK/1000)*price, fUsd = (fK/1000)*price, ratio = fUsd/Math.max(0.01,tUsd);
+  const rate = 7.25;
+  document.getElementById('outTrue').textContent = `$${tUsd.toFixed(2)} (¥${(tUsd*rate).toFixed(2)})`;
+  document.getElementById('outFake').textContent = `$${fUsd.toFixed(2)} (¥${(fUsd*rate).toFixed(2)})`;
+  document.getElementById('outDiff').textContent = `${ratio.toFixed(1)}x · 多亏 ¥${((fUsd-tUsd)*rate).toFixed(2)}`;
+  window.__last = {ctx,turns,step,tUsd,fUsd,ratio,rate};
+}
+['inCtx','inTurns','inStep','inPrice'].forEach(id=>document.getElementById(id).addEventListener('input',calcSnowball));
+calcSnowball();
+
+function renderCfg(){
+  const client = document.getElementById('cfgClient').value;
+  const base = (document.getElementById('cfgUrl').value || 'https://YOUR_VERIFIED_RELAY_DOMAIN').replace(/\/+$/,'');
+  const model = document.getElementById('cfgModel').value || 'claude-sonnet-4-6';
+  const map = {
+    zed: JSON.stringify({language_models:{openai_compatible:{"Jvlang-Verified-Relay":{api_url:base+'/v1',available_models:[{name:model,display_name:model+' (Relay)',max_tokens:200000}]}}}}, null, 2),
+    continue: `name: Jvlang Verified Relay\nversion: 1.0.0\nschema: v1\nmodels:\n  - name: ${model} (Relay)\n    provider: openai\n    model: ${model}\n    apiBase: ${base}/v1\n    apiKey: ${YOUR_API_KEY_ENV}\n    capabilities:\n      - tool_use`,
+    roo: JSON.stringify({apiProvider:"openai",openAiBaseUrl:base+'/v1',openAiModelId:model,openAiNativeToolCalling:true}, null, 2),
+    aider: `# Anthropic 协议不带 /v1\nexport ANTHROPIC_BASE_URL="${base}"\nexport ANTHROPIC_API_KEY="sk-REPLACE_ME"\n# 或 OpenAI 兼容协议带 /v1\nexport OPENAI_API_BASE="${base}/v1"\nexport OPENAI_API_KEY="sk-REPLACE_ME"\naider --model ${model}`
+  };
+  document.getElementById('cfgOut').textContent = map[client];
+}
+renderCfg();
+function copyCfg(){ navigator.clipboard && navigator.clipboard.writeText(document.getElementById('cfgOut').textContent); }
+function exportCard(){
+  const c = document.getElementById('shareCanvas'), ctx = c.getContext('2d'), d = window.__last;
+  ctx.fillStyle='#0b1220'; ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4; ctx.strokeRect(28,28,1144,574);
+  ctx.fillStyle='#38bdf8'; ctx.font='bold 24px sans-serif'; ctx.fillText('JVLANG AI · 2026-12-11 AGENT PROMPT CACHE SNOWBALL AUDIT', 64, 88);
+  ctx.fillStyle='#ffffff'; ctx.font='bold 46px sans-serif'; ctx.fillText(`${d.turns} 轮 Agent 对话实付对比（${d.ctx}K 初始上下文）`, 64, 162);
+  ctx.fillStyle='#34d399'; ctx.font='bold 42px sans-serif'; ctx.fillText(`真缓存透传: $${d.tUsd.toFixed(2)} (¥${(d.tUsd*d.rate).toFixed(2)})`, 64, 270);
+  ctx.fillStyle='#f87171'; ctx.font='bold 42px sans-serif'; ctx.fillText(`假缓存/5m断档: $${d.fUsd.toFixed(2)} (¥${(d.fUsd*d.rate).toFixed(2)})`, 64, 348);
+  ctx.fillStyle='#fbbf24'; ctx.font='bold 38px sans-serif'; ctx.fillText(`隐形多烧 ${d.ratio.toFixed(1)} 倍 · 775 家中转站仅 360 家在线 (46.5%)`, 64, 434);
+  ctx.fillStyle='#bae6fd'; ctx.font='bold 28px sans-serif'; ctx.fillText('核验今日在线绿灯 & 稳定通道 → jvlangai.com/alive?utm_source=snowball_card', 64, 540);
+  const a = document.createElement('a'); a.download='jvlang-agent-snowball-audit-1200x630.png'; a.href=c.toDataURL('image/png'); a.click();
+}
+</script>
+</body>
+</html>

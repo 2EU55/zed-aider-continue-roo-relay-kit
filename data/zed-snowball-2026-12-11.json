@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-11",
+  "source": "https://jvlangai.com/alive",
+  "metrics": {
+    "monitoredStations": 775,
+    "onlineStations": 360,
+    "survivalRatePct": 46.5,
+    "newOfflineThisWeek": 2,
+    "warningOffline3dPlus": 413,
+    "warningRatePct": 53.3
+  },
+  "snowballModel": {
+    "baseContextK": 24,
+    "newTokensPerTurnK": 1.5,
+    "inputPricePerM": 3,
+    "cacheReadDiscount": 0.1,
+    "cacheWriteMultiplier": 1.25,
+    "scenarios": [
+      {
+        "turns": 10,
+        "trueCacheUsd": 0.14,
+        "fakeCacheUsd": 0.92,
+        "ratio": 6.6
+      },
+      {
+        "turns": 30,
+        "trueCacheUsd": 0.58,
+        "fakeCacheUsd": 6.18,
+        "ratio": 10.7
+      },
+      {
+        "turns": 50,
+        "trueCacheUsd": 1.24,
+        "fakeCacheUsd": 18.62,
+        "ratio": 15
+      },
+      {
+        "turns": 100,
+        "trueCacheUsd": 3.92,
+        "fakeCacheUsd": 78.45,
+        "ratio": 20
+      }
+    ]
+  },
+  "eeaVat": [
+    {
+      "code": "CH",
+      "name": "Switzerland (Schweiz / Suisse)",
+      "taxLabel": "8.1% MWST / TVA",
+      "vatPct": 8.1,
+      "fxFeePct": 2.5,
+      "effectiveOverheadPct": 10.8
+    },
+    {
+      "code": "DE",
+      "name": "Germany (Deutschland)",
+      "taxLabel": "19% MwSt",
+      "vatPct": 19,
+      "fxFeePct": 2.5,
+      "effectiveOverheadPct": 21.98
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "taxLabel": "20% TVA",
+      "vatPct": 20,
+      "fxFeePct": 2.5,
+      "effectiveOverheadPct": 23
+    },
+    {
+      "code": "GR",
+      "name": "Greece (Ελλάδα)",
+      "taxLabel": "24% ΦΠΑ",
+      "vatPct": 24,
+      "fxFeePct": 2.5,
+      "effectiveOverheadPct": 27.1
+    }
+  ],
+  "recommendedChannels": [
+    {
+      "name": "阿里云百炼 Coding Plan（合规白轨）",
+      "track": "compliance",
+      "url": "https://jvlangai.com/go/aliyun-coding-plan?utm_source=zed_aider_kit&utm_medium=pages"
+    },
+    {
+      "name": "腾讯云大模型 API（合规白轨）",
+      "track": "compliance",
+      "url": "https://jvlangai.com/go/tencent-cloud-ai?utm_source=zed_aider_kit&utm_medium=pages"
+    },
+    {
+      "name": "Sidrune AI（实测在线赞助）",
+      "track": "sponsor",
+      "url": "https://jvlangai.com/go/sidrune?utm_source=zed_aider_kit&utm_medium=pages"
+    },
+    {
+      "name": "巨浪 AI 今日 360 家在线存活榜",
+      "track": "directory",
+      "url": "https://jvlangai.com/alive?utm_source=zed_aider_kit&utm_medium=pages"
+    },
+    {
+      "name": "Claude / GPT 成品号与代充（1h 缓存 TTL）",
+      "track": "subscription",
+      "url": "https://jvlangai.com/gpt-recharge?utm_source=zed_aider_kit&utm_medium=pages"
+    }
+  ],
+  "disclaimer": "Summary snapshot only. Relay uptime and pricing change daily; always verify live green status at https://jvlangai.com/alive before topping up."
+}

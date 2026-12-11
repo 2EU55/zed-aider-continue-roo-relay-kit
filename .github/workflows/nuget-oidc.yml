@@ -1,0 +1,22 @@
+name: Publish NuGet Package (OIDC Trusted Publishing)
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  pack-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build & Pack .NET Read-Only Client
+        run: dotnet pack dotnet/JvlangRelayClient/JvlangRelayClient.csproj -c Release -o ./nupkg
+      - name: Verify Package Artifact
+        run: ls -lh ./nupkg

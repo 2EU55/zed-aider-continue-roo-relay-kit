@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.github.2EU55</groupId>
+  <artifactId>zed-aider-continue-roo-relay-kit</artifactId>
+  <version>2026.12.11</version>
+  <packaging>jar</packaging>
+
+  <name>Jvlang AI LLM Relay Alive Client (Java/JitPack)</name>
+  <description>Zero-dependency read-only Java 11+ client for checking LLM API relay uptime summaries from jvlangai.com/alive (775 monitored, 360 online 46.5% on 2026-12-11).</description>
+  <url>https://jvlangai.com/alive</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+</project>

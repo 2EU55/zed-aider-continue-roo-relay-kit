@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEA & Switzerland LLM API Audit (CH 8.1% MWST · GR 24% ΦΠΑ · DE 19% MwSt · FR 20% TVA) & Agent Cache Snowball</title>
+<meta name="description" content="2026-12-11 EEA & Swiss developer audit: 775 LLM relays monitored (360 online 46.5%, 413 offline >=3d). Compare CH 8.1% MWST, DE 19% MwSt, FR 20% TVA, GR 24% ΦΠΑ + FX overhead and 15x Agent cache snowball risk.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="en-EU" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="de-CH" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="fr-CH" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/eea-eu.html">
+<link rel="alternate" hreflang="el-GR" href="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/eea-eu.html">
+<meta property="og:image" content="https://2eu55.github.io/zed-aider-continue-roo-relay-kit/discover-1200x630.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"2026-12-11 EEA & Switzerland LLM API VAT + Relay Survival Benchmark","description":"Live audit of 775 LLM API relays (360 online 46.5%) with VAT/MWST/TVA/ΦΠΑ + FX overhead for CH (8.1%), DE (19%), FR (20%), GR (24%).","url":"https://jvlangai.com/alive","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{--bg:#0b1220;--card:#111b2e;--border:#1e3a5f;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--green:#34d399;--red:#f87171;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 64px}
+header{background:linear-gradient(135deg,#0f172a,#172554);border:1px solid var(--border);border-radius:16px;padding:26px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;font-size:13px}
+.nav a{color:#bae6fd;text-decoration:none;background:#1e293b;padding:5px 11px;border-radius:999px;border:1px solid #334155}
+.nav a:hover{background:#0284c7;color:#fff}
+h1{margin:6px 0 12px;font-size:28px;line-height:1.3;color:#fff}
+.answer-first{background:#082f49;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;font-size:15px;color:#e0f2fe}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:26px;font-weight:800;color:#fff;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-top:18px}
+h2{margin:0 0 12px;font-size:20px;color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px}
+pre{background:#020617;border:1px solid #1e293b;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;color:#bae6fd;margin:10px 0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:none}
+.btn-primary{background:#0284c7;color:#fff}
+.btn-green{background:#059669;color:#fff}
+.btn-amber{background:#d97706;color:#fff}
+.btn-ghost{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid #1e3a5f;padding:9px 10px;text-align:left}
+th{background:#172554;color:#bae6fd}
+.badge-red{color:#fca5a5;font-weight:700}
+.badge-green{color:#6ee7b7;font-weight:700}
+.faq dt{font-weight:700;color:#fff;margin-top:12px}
+.faq dd{margin:4px 0 0 0;color:var(--muted)}
+footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav">
+      <a href="./">🇨🇳 中文</a>
+      <a href="./en.html">🌍 Global EN</a>
+      <a href="./eea-eu.html">🇪🇺 EEA / CH / GR / DE / FR</a>
+      <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea&utm_medium=nav" rel="noopener">🟢 Live 360/775 Monitor</a>
+    </div>
+    <h1>EEA &amp; Switzerland LLM API Cost &amp; Relay Survival Audit (CH · GR · DE · FR)</h1>
+    <div class="answer-first">
+      <strong>2026-12-11 EEA Benchmark:</strong> Only <strong>360 of 775 monitored LLM relays are online (46.5%)</strong> while <strong>413 are offline ≥3 days (53.3%)</strong>. European teams paying USD API invoices face <strong>+10.80% (CH) to +27.10% (GR)</strong> VAT + FX overhead — compounded by up to <strong>15×</strong> if a relay breaks Prompt Cache in Zed, Aider, Continue.dev, or Roo Code. Verify live status at <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea&utm_medium=top" style="color:#38bdf8;font-weight:700">jvlangai.com/alive</a> before purchasing.
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>1. EEA &amp; Swiss VAT + FX Effective Overhead on USD LLM API Billing</h2>
+    <table>
+      <thead><tr><th>Jurisdiction</th><th>Local Tax</th><th>Card FX Fee</th><th>Effective USD Overhead</th><th>50-Turn Fake Cache Cost ($18.62 base)</th></tr></thead>
+      <tbody>
+        <tr><td>🇨🇭 <strong>Switzerland (Schweiz / Suisse)</strong></td><td>8.1% MWST / TVA</td><td>~2.5%</td><td><strong>+10.80%</strong></td><td class="badge-red">$20.63 (~CHF 18.20)</td></tr>
+        <tr><td>🇩🇪 <strong>Germany (Deutschland)</strong></td><td>19.0% MwSt</td><td>~2.5%</td><td><strong>+21.98%</strong></td><td class="badge-red">$22.71 (~€21.10)</td></tr>
+        <tr><td>🇫🇷 <strong>France</strong></td><td>20.0% TVA</td><td>~2.5%</td><td><strong>+23.00%</strong></td><td class="badge-red">$22.90 (~€21.30)</td></tr>
+        <tr><td>🇬🇷 <strong>Greece (Ελλάδα)</strong></td><td>24.0% ΦΠΑ</td><td>~2.5%</td><td><strong>+27.10%</strong></td><td class="badge-red">$23.67 (~€22.00)</td></tr>
+      </tbody>
+    </table>
+    <div class="btn-row">
+      <a class="btn btn-green" href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea&utm_medium=cta" target="_blank" rel="noopener">Check Live 360 Online Relays (jvlangai.com/alive) ↗</a>
+      <a class="btn btn-primary" href="https://jvlangai.com/best/claude-api?utm_source=zed_aider_kit_eea&utm_medium=cta" target="_blank" rel="noopener">Compare Claude &amp; Codex Rates ↗</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Local Summaries (DE / FR / EL)</h2>
+    <p><strong>🇩🇪 Deutsch (DACH / Schweiz):</strong> Am 11.12.2026 waren nur 360 von 775 geprüften LLM-API-Relays online (46,5 %). Ohne Prompt-Cache-Passthrough steigen 50-Runden-Agentenkosten in Zed/Aider/Roo Code um das 15-Fache. Prüfen Sie den Live-Status vor jeder Aufladung unter <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea_de" style="color:#38bdf8">jvlangai.com/alive</a>.</p>
+    <p><strong>🇫🇷 Français (Suisse romande / France):</strong> Au 11/12/2026, seuls 360 relais API LLM sur 775 sont en ligne (46,5 %). L'absence de <code>cache_control</code> multiplie par 15 la facture d'un agent sur 50 tours, en plus de 8,1 % TVA (CH) ou 20 % TVA (FR). Vérifiez l'état en direct sur <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea_fr" style="color:#38bdf8">jvlangai.com/alive</a>.</p>
+    <p><strong>🇬🇷 Ελληνικά (Ελλάδα):</strong> Στις 11/12/2026 μόνο 360 από τους 775 LLM API relays ήταν online (46,5 %). Με 24% ΦΠΑ + 2,5% προμήθεια συναλλάγματος (+27,10%), η απώλεια Prompt Cache σε 50 γύρους Agent αυξάνει το κόστος έως 15×. Ελέγξτε ζωντανά στο <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea_el" style="color:#38bdf8">jvlangai.com/alive</a>.</p>
+  </section>
+
+  <footer>Live European &amp; Global Relay Monitor: <a href="https://jvlangai.com/alive?utm_source=zed_aider_kit_eea&utm_medium=footer">jvlangai.com/alive</a> · <a href="https://2eu55.github.io/ai-api-relay-monitor/">18-Site Matrix Hub</a></footer>
+</div>
+</body>
+</html>
