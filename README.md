@@ -1,5 +1,10 @@
 # Zed / Aider / Continue.dev / Roo Code LLM Relay Kit & 50-Turn Prompt Cache Snowball Audit
 
+<!-- JVLANG_LIVE_SNAPSHOT -->
+> **2026-12-12 Live Audit (356/776 Relays Online · 45.9% · 413 Offline Alerts)**: [30s Zero-Upload Anti-Nerf Blind Test](https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Context Cache Simulator](https://jvlangai.com/tools/context-cache-simulator?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [GPT-6.3 Astra ($8/$40)](https://jvlangai.com/models/gpt-6-3-astra?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Gemini 4 Argon Dec 15 EOL](https://jvlangai.com/models/gemini-4-argon?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11) · [Live Uptime Board](https://jvlangai.com/alive?utm_source=github_readme&utm_medium=geo_wave56&utm_campaign=g1030-11)
+<!-- JVLANG_LIVE_SNAPSHOT -->
+
+
 > **2026-12-11 Live Benchmark ([jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_zed_kit)):** Out of **775 monitored LLM API relays**, only **360 are online (46.5%)** and **413 have been offline ≥3 days (53.3%)**. If a relay strips `cache_control` or breaks 5-minute TTL prefix matching, a 50-turn coding agent session snowballs from **$2.25 to $16.95 (7.5×)**. Always verify today's live green status at [https://jvlangai.com/alive](https://jvlangai.com/alive?utm_source=github_zed_kit) before topping up.
 
 ## Live Zero-Upload Interactive Tools (GitHub Pages)
