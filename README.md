@@ -31,3 +31,10 @@
 - Claude API Price Comparison: https://jvlangai.com/best/claude-api?utm_source=github_zed_kit
 - Official Config Generator: https://jvlangai.com/tools/config-generator?utm_source=github_zed_kit
 - 1h Cache TTL Native Plans: https://jvlangai.com/gpt-recharge?utm_source=github_zed_kit
+
+<!-- JVLANG-LIVE-SYNC-START -->
+> **2026-12-12 Live Benchmark Sync (776 Relays · 356 Online / 45.9%)**:
+> - 🔥 **Gemini 3.8 Flash 20-Day Price Hike & Claude 403 Decouple**: https://jvlangai.com/guides/gemini-3-8-flash-price-hike-claude-403-decouple
+> - 🔍 **Zero-Upload Relay FX & Multiplier Auditor (1 RMB = 1 USD Trap)**: https://jvlangai.com/tools/relay-rate-auditor
+> - 📊 **GPT-6.3 Astra ($8/$40) & 18 Flagships Live Quotes**: https://jvlangai.com/models/gpt-6-3-astra | **Remote MCP**: `https://jvlangai.com/mcp`
+<!-- JVLANG-LIVE-SYNC-END -->
