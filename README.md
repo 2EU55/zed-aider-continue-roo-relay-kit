@@ -38,3 +38,10 @@
 > - 🔍 **Zero-Upload Relay FX & Multiplier Auditor (1 RMB = 1 USD Trap)**: https://jvlangai.com/tools/relay-rate-auditor
 > - 📊 **GPT-6.3 Astra ($8/$40) & 18 Flagships Live Quotes**: https://jvlangai.com/models/gpt-6-3-astra | **Remote MCP**: `https://jvlangai.com/mcp`
 <!-- JVLANG-LIVE-SYNC-END -->
+
+<!-- jvlang-wave53-tools -->
+## 2026-12-12 New Zero-Upload Developer Tools (jvlangai.com)
+- **MCP Context Token Tax Calculator (50K–95K Schema Overhead vs 85% Prompt Cache)**: https://jvlangai.com/tools/mcp-token-tax-calc?utm_source=github&utm_campaign=g1030-18
+- **n8n / Dify / Open WebUI / LobeChat 404 & 429 LiteLLM Failover Configurator**: https://jvlangai.com/tools/workflow-relay-config?utm_source=github&utm_campaign=g1030-18
+- **30s Anti-Downgrade Blind Model Detector**: https://jvlangai.com/tools/fake-model-detector-prompts?utm_source=github&utm_campaign=g1030-18
+- **Live 356/776 LLM Relay Uptime & New Flagships (GPT-6.3 Astra / Gemini 4 / Claude 5.5)**: https://jvlangai.com/alive?utm_source=github&utm_campaign=g1030-18
